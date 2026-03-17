@@ -1,3 +1,21 @@
-<h1>Bonjour tout le monde</h1>
-<h2>ceci est la page des produits</h2>
-
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des produits</title>
+</head>
+<body>
+    <h1>Liste des produits</h1>
+    <p><a href="{% url 'category_list' %}">Voir les catégories</a></p>
+    <ul>
+        {% for product in products %}
+        <li>
+            {{ product.name }} — {{ product.category.name }} ({{ product.price }} €)
+            <a href="{% url 'product_detail' product.id %}">Détails</a>
+        </li>
+        {% empty %}
+        <li>Aucun produit.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

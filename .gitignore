@@ -20,6 +20,8 @@ build/
 db.sqlite3
 db.sqlite3-journal
 media/
+# Fichiers uploadés (MEDIA_ROOT)
+images/
 
 # Static files (collected)
 staticfiles/
