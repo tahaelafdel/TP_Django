@@ -1,6 +1,8 @@
-# Projet E-commerce — Atelier 2 Django
+# Projet E-commerce — Django (Ateliers 1 & 2)
 
-Projet de gestion et récupération de données avec Django (Développement Web Python 2026). L’application permet d’afficher des produits et des catégories, avec gestion des images via la configuration médias.
+Projet Django réalisé dans le cadre des Ateliers 1 et 2 (Développement Web Python — A. BOUSSELHAM).  
+**Atelier 1** : mise en place du projet (framework Django, architecture MVT, création du projet et de l’application `products`, URLs, vues et templates de base).  
+**Atelier 2** : gestion et récupération de données (modèles, migrations, admin, vues produits/catégories, templates, médias). L’application affiche les produits et catégories avec gestion des images.
 
 ---
 
@@ -83,9 +85,33 @@ ecommerce/
 
 ## Ce qui a été réalisé (rapport)
 
-Les sections suivantes décrivent le travail réalisé pour l’Atelier 2, avec les extraits de code correspondants.
+Les sections suivantes décrivent le travail des **Ateliers 1 et 2**, avec les extraits de code correspondants.
 
 ---
+
+## Atelier 1 — Mise en place du projet Django
+
+### Contexte (Atelier 1)
+
+- **Framework Django** : cadre de travail web (rapidité, organisation MVT, interface d’administration, écosystème Python).
+- **Architecture MVT** : **Model** (accès aux données), **View** (logique métier, interaction modèle/template), **Template** (présentation). L’URL est mappée vers une vue qui utilise le modèle et renvoie un template.
+
+### Réalisations Atelier 1
+
+1. **Environnement** : pip, virtualenv, création du dossier `ecommerce_project`, environnement virtuel (`myenv` ou `venv`), installation de Django.
+2. **Projet Django** : `django-admin startproject ecommerce` → structure avec `manage.py`, `ecommerce/settings.py`, `ecommerce/urls.py`, `ecommerce/wsgi.py`.
+3. **Application `products`** : `python manage.py startapp products` → structure (models, views, admin, migrations, etc.), puis ajout de `'products'` dans `INSTALLED_APPS` du `settings.py`.
+4. **URLs et vues** :
+   - Dans le projet : inclusion des URLs de l’application (ex. `path('products/', include('products.urls'))`).
+   - Dans `products` : définition des routes (liste des produits, détail produit par `id`) et des vues correspondantes dans `views.py`.
+5. **Templates** : dossier `products/templates/` avec `product_list.html` (liste) et `product_detail.html` (détail d’un produit).
+6. **Test** : `python manage.py runserver`, puis accès à `http://localhost:8000/products/` et `http://localhost:8000/products/1`.
+
+Le projet actuel prolonge ces bases avec les modèles, l’admin et les pages catégories (Atelier 2).
+
+---
+
+## Atelier 2 — Gestion et récupération de données
 
 ### 1. Création des modèles (Travail 1)
 
@@ -417,6 +443,7 @@ Après clonage, il faut donc réinstaller les dépendances, réappliquer les mig
 
 ---
 
-## Référence
+## Références
 
-- Atelier 2 : Gestion et récupération de données (Développement Web Python 2026 — Mr. BOUSSELHAM).
+- **Atelier 1** : Django — Framework, architecture MVT, création projet et application (Développement Web Python 2025 — A. BOUSSELHAM).
+- **Atelier 2** : Gestion et récupération de données (Développement Web Python 2026 — Mr. BOUSSELHAM).
